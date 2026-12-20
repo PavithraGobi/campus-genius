@@ -1,76 +1,76 @@
 # TASKS.md
 
 ## Phase 1: Setup
-- [ ] Create the repository structure.
-- [ ] Add `CLAUDE.md`, `PROJECT_REQUIREMENTS.md`, `ARCHITECTURE.md`, and `TASKS.md`.
-- [ ] Set up environment variables and `.env.example`.
-- [ ] Add `.gitignore`.
-- [ ] Create the backend and frontend folders.
+- [x] Create the repository structure.
+- [x] Add `CLAUDE.md`, `PROJECT_REQUIREMENTS.md`, `ARCHITECTURE.md`, and `TASKS.md`.
+- [x] Set up environment variables and `.env.example`.
+- [x] Add `.gitignore`.
+- [x] Create the backend and frontend folders.
 
 ## Phase 2: Backend Foundation
-- [ ] Initialize FastAPI project.
-- [ ] Add CORS configuration.
-- [ ] Add health check endpoint.
-- [ ] Add file upload endpoint.
-- [ ] Add basic error handling.
-- [ ] Add logging.
+- [x] Initialize FastAPI project.
+- [x] Add CORS configuration.
+- [x] Add health check endpoint.
+- [x] Add file upload endpoint.
+- [x] Add basic error handling.
+- [x] Add logging.
 
 ## Phase 3: PDF Processing
-- [ ] Extract text from uploaded PDFs.
-- [ ] Handle multi-page documents.
-- [ ] Detect and preserve page numbers.
+- [x] Extract text from uploaded PDFs.
+- [x] Handle multi-page documents.
+- [x] Detect and preserve page numbers.
 - [ ] Add fallback handling for scanned or low-quality PDFs.
-- [ ] Validate file size and file type.
+- [x] Validate file size and file type.
 
 ## Phase 4: Chunking And Embeddings
-- [ ] Split extracted text into chunks.
-- [ ] Decide chunk size and overlap.
-- [ ] Generate embeddings with a multilingual model.
-- [ ] Store chunk text and embeddings in Supabase.
-- [ ] Save document metadata.
+- [x] Split extracted text into chunks.
+- [x] Decide chunk size and overlap.
+- [x] Generate embeddings with a multilingual model.
+- [x] Store chunk text and embeddings in Supabase.
+- [x] Save document metadata.
 
 ## Phase 5: Retrieval
-- [ ] Embed user queries.
-- [ ] Run similarity search with pgvector.
-- [ ] Return top-k relevant chunks.
-- [ ] Add optional filters by document or session.
-- [ ] Test retrieval for Tamil, English, and mixed-language queries.
+- [x] Embed user queries.
+- [x] Run similarity search with pgvector.
+- [x] Return top-k relevant chunks.
+- [x] Add optional filters by document or session.
+- [x] Test retrieval for Tamil, English, and mixed-language queries.
 
 ## Phase 6: Answer Generation
-- [ ] Build prompt template for grounded answers.
-- [ ] Send retrieved context to Ollama.
-- [ ] Make the model cite source chunks.
-- [ ] Return answer plus supporting references.
-- [ ] Handle "not found in document" cases.
+- [x] Build prompt template for grounded answers.
+- [x] Send retrieved context to Ollama.
+- [x] Make the model cite source chunks.
+- [x] Return answer plus supporting references.
+- [x] Handle "not found in document" cases.
 
 ## Phase 7: Viva Questions
-- [ ] Build viva question prompt.
-- [ ] Generate easy, medium, and hard questions.
-- [ ] Tie questions to retrieved content.
-- [ ] Return formatted viva output.
+- [x] Build viva question prompt.
+- [x] Generate easy, medium, and hard questions.
+- [x] Tie questions to retrieved content.
+- [x] Return formatted viva output.
 
 ## Phase 8: Frontend
-- [ ] Create upload UI.
-- [ ] Create chat UI.
-- [ ] Show citations clearly.
-- [ ] Add viva question page.
-- [ ] Improve layout and responsiveness.
+- [x] Create upload UI.
+- [x] Create chat UI.
+- [x] Show citations clearly.
+- [x] Add viva question page.
+- [x] Improve layout and responsiveness.
 
 ## Phase 9: Evaluation
-- [ ] Create test set for Tamil queries.
-- [ ] Create test set for English queries.
-- [ ] Create test set for mixed-language queries.
-- [ ] Measure retrieval quality.
-- [ ] Measure citation accuracy.
-- [ ] Record failure cases.
-- [ ] Compare against a baseline if possible.
+- [x] Create test set for Tamil queries.
+- [x] Create test set for English queries.
+- [x] Create test set for mixed-language queries.
+- [x] Measure retrieval quality.
+- [x] Measure citation accuracy.
+- [x] Record failure cases.
+- [x] Compare against a baseline if possible.
 
 ## Phase 10: Polish
-- [ ] Improve prompts.
-- [ ] Tune chunk size and top-k values.
+- [x] Improve prompts.
+- [x] Tune chunk size and top-k values.
 - [ ] Add caching if needed.
-- [ ] Improve error messages.
-- [ ] Clean up code and documentation.
+- [x] Improve error messages.
+- [x] Clean up code and documentation.
 
 ## Priority Order
 1. Backend foundation.
@@ -89,3 +89,10 @@ A task is done only when:
 - It is tested.
 - It does not break existing functionality.
 - It matches the project requirements.
+
+## Remaining Work
+- [ ] Add OCR/fallback handling for scanned or low-quality PDFs.
+- [ ] Add authentication and chat history.
+- [ ] Add screenshots and a short demo video to the README.
+- [ ] Deploy a public demo.
+- [ ] Select and add a license.

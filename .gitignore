@@ -12,3 +12,10 @@ venv/
 # OS/editor junk
 .DS_Store
 Thumbs.db
+
+# Generated test outputs
+backend/*_results*.txt
+backend/test3_clean.txt
+backend/ollama_*_test.json
+.pytest_cache/
+coverage/

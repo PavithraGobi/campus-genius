@@ -38,9 +38,10 @@ See [EVALUATION.md](EVALUATION.md) for the full test methodology and known limit
 ├── ARCHITECTURE.md
 ├── TASKS.md
 ├── EVALUATION.md
+├── TEST3_LIMITATION.md
 ├── README.md
-├── backend/
-└── frontend/
+├── backend/    # FastAPI API, RAG services, and tests
+└── frontend/   # React + Vite user interface
 ```
 
 ## How It Works
@@ -54,16 +55,32 @@ See [EVALUATION.md](EVALUATION.md) for the full test methodology and known limit
 8. The app can also generate viva questions from the same context.
 
 ## Setup
+
+### Prerequisites
+- Python 3.11+
+- Node.js 18+
+- Supabase project with pgvector enabled
+- Ollama running locally with the configured LLM and embedding models available
+
 ### Backend
-1. Create a virtual environment.
-2. Install dependencies.
-3. Set environment variables.
-4. Run the FastAPI server.
+```bash
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
+
+On Windows, activate the virtual environment with `.venv\Scripts\activate`.
 
 ### Frontend
-1. Install dependencies.
-2. Configure the backend URL.
-3. Start the React app.
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Configure the required environment variables before starting either service. Never commit real keys or secrets.
 
 ## Environment Variables
 Create a `.env` file with values such as:
@@ -128,4 +145,4 @@ for the full methodology):
 - Evaluation dashboard.
 
 ## License
-Add a license before publishing the project publicly.
+No license has been selected yet.
