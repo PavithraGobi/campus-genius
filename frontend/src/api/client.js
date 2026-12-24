@@ -10,7 +10,13 @@
  * therefore tracked client-side (see hooks/useDocumentLibrary in App.jsx).
  */
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8000";
+const configured = (import.meta.env.VITE_API_BASE_URL || "").trim().replace(/\/+$/, "");
+// Localhost is only a fallback for `npm run dev`, never for a production build.
+const API_BASE = configured || (import.meta.env.DEV ? "http://localhost:8000" : "");
+
+export const configError = API_BASE
+  ? null
+  : "VITE_API_BASE_URL is not set. Add it in the Vercel project settings, then redeploy.";
 
 class ApiError extends Error {
   constructor(message, status) {
@@ -36,7 +42,7 @@ async function request(path, options = {}) {
 
 /** GET /health */
 export function getHealth() {
-  return request("/health");
+  return request("/health", { signal: AbortSignal.timeout(10000) });
 }
 
 /** POST /documents/upload (multipart) -> DocumentResponse */

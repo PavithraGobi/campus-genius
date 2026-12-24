@@ -5,7 +5,7 @@ Reuses two existing pieces rather than building new ones:
   addition) for document-scoped content, in reading order rather than
   similarity order — viva needs coverage across the document, not chunks
   relevant to a specific query.
-- `ollama_client` (Phase 6) for generation, same as answer_service.
+- `llm_client` (Phase 6) for generation, same as answer_service.
 
 Groundedness is enforced the same way as Phase 6:
 1. Deterministically: if the document has no chunks, the LLM is never
@@ -19,7 +19,7 @@ import json
 from app.core.config import settings
 from app.models.viva import VivaQuestion, VivaResponse
 from app.services.chunk_store import chunk_store
-from app.services.ollama_client import ollama_client
+from app.services.llm_client import llm_client
 
 SYSTEM_PROMPT = """You are Campus Genius, generating viva (oral exam) questions from course material.
 Rules:
@@ -101,7 +101,7 @@ def generate_viva_questions(
         return VivaResponse(questions=[], insufficient_context=True)
 
     user_prompt = _build_user_prompt(chunks, num_questions)
-    raw_text = ollama_client.chat(SYSTEM_PROMPT, user_prompt)
+    raw_text = llm_client.chat(SYSTEM_PROMPT, user_prompt)
     questions = _parse_questions(raw_text)
 
     return VivaResponse(questions=questions, insufficient_context=False)

@@ -84,8 +84,11 @@ class FakeEmbeddingService:
             raise self.raise_on_embed
         return [[0.0] * self.dim for _ in texts]
 
+    def embed_query(self, query: str) -> list[float]:
+        return self.embed_texts([query])[0]
 
-class FakeOllamaClient:
+
+class FakeLLMClient:
     def __init__(self, reply: str = "This is a generated answer.") -> None:
         self.reply = reply
         self.raise_on_chat: Exception | None = None

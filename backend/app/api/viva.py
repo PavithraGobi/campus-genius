@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 from app.core.config import settings
 from app.models.viva import VivaResponse
-from app.services.ollama_client import OllamaUnavailableError
+from app.services.llm_client import LLMUnavailableError
 from app.services.viva_service import VivaGenerationError, generate_viva_questions
 
 router = APIRouter(prefix="/viva", tags=["viva"])
@@ -25,7 +25,7 @@ def generate(request: VivaRequest) -> VivaResponse:
             num_questions=request.num_questions,
             chunk_limit=request.chunk_limit,
         )
-    except OllamaUnavailableError as exc:
+    except LLMUnavailableError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
     except VivaGenerationError as exc:
         raise HTTPException(status_code=502, detail=str(exc)) from exc

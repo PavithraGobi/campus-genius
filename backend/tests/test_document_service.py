@@ -29,7 +29,6 @@ def fakes(monkeypatch, tmp_path):
     monkeypatch.setattr(document_service, "document_store", fake_documents)
     monkeypatch.setattr(document_service, "chunk_store", fake_chunks)
     monkeypatch.setattr(document_service, "embedding_service", fake_embeddings)
-    monkeypatch.setattr(document_service.settings, "upload_dir", str(tmp_path))
 
     return fake_documents, fake_chunks, fake_embeddings
 
@@ -83,7 +82,8 @@ def test_embedding_failure_marks_document_failed(fakes):
     record, pages = document_service.ingest_document("sample.pdf", pdf_bytes)
 
     assert record.status == DocumentStatus.FAILED
-    assert "model unavailable" in record.error_message
+    assert "Embedding or storage failed" in record.error_message
+    assert "model unavailable" not in record.error_message
     assert pages == []
     assert fake_chunks.inserted == []
 
@@ -96,5 +96,6 @@ def test_chunk_storage_failure_marks_document_failed(fakes):
     record, pages = document_service.ingest_document("sample.pdf", pdf_bytes)
 
     assert record.status == DocumentStatus.FAILED
-    assert "supabase unreachable" in record.error_message
+    assert "Embedding or storage failed" in record.error_message
+    assert "supabase unreachable" not in record.error_message
     assert pages == []

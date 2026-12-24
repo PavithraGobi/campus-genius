@@ -13,7 +13,7 @@ than it already was, only better for genuinely compound ones.
 
 import json
 
-from app.services.ollama_client import ollama_client
+from app.services.llm_client import llm_client
 
 # Deliberately conservative - narrow signals only, not a bare split on "and",
 # since "and" is often part of the content itself (e.g. "TCP and UDP") rather
@@ -120,7 +120,7 @@ def decompose_query(query: str) -> list[str]:
         return [query]
 
     try:
-        raw_text = ollama_client.chat(SYSTEM_PROMPT, f"Question: {query}")
+        raw_text = llm_client.chat(SYSTEM_PROMPT, f"Question: {query}")
     except Exception:
         return [query]
 

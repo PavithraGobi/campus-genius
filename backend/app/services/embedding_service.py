@@ -1,37 +1,48 @@
-"""Embedding generation via BAAI/bge-m3.
+"""Embeddings from the hosted Gemini API (no local model, so it fits small servers).
 
-Uses sentence-transformers, which BGE-M3's model card documents as a
-supported way to get its dense embedding output (the model also supports
-sparse/ColBERT modes, but this project only uses dense — matching the
-`vector(1024)` column in the Supabase schema).
-
-The model is loaded lazily on first use, not at import time, so:
-- the app can start without network access / a downloaded model,
-- tests can monkeypatch `embed_texts` without ever touching the real model.
+Output size is 1024 to match the `vector(1024)` column. gemini-embedding-2 takes
+the task as a text prefix, so documents and queries are formatted differently.
+Vectors are not compatible with the old bge-m3 ones: see scripts/reembed.py.
 """
 
 from app.core.config import settings
+from app.services.llm_client import LLMUnavailableError, gemini_post
+
+BATCH_SIZE = 50
 
 
 class EmbeddingService:
-    def __init__(self, model_name: str) -> None:
-        self._model_name = model_name
-        self._model = None
-
-    def _load_model(self):
-        if self._model is None:
-            from sentence_transformers import SentenceTransformer
-
-            self._model = SentenceTransformer(self._model_name)
-        return self._model
-
     def embed_texts(self, texts: list[str]) -> list[list[float]]:
-        """Return one dense embedding vector per input text, in order."""
-        if not texts:
-            return []
-        model = self._load_model()
-        vectors = model.encode(texts, normalize_embeddings=True)
-        return vectors.tolist()
+        """Embed document chunks, one vector per text, in order."""
+        return self._embed([f"title: none | text: {t}" for t in texts])
+
+    def embed_query(self, query: str) -> list[float]:
+        return self._embed([f"task: question answering | query: {query}"])[0]
+
+    def _embed(self, texts: list[str]) -> list[list[float]]:
+        model = settings.embedding_model
+        vectors: list[list[float]] = []
+        for start in range(0, len(texts), BATCH_SIZE):
+            batch = texts[start : start + BATCH_SIZE]
+            data = gemini_post(
+                model,
+                "batchEmbedContents",
+                {
+                    "requests": [
+                        {
+                            "model": f"models/{model}",
+                            "content": {"parts": [{"text": text}]},
+                            "outputDimensionality": settings.embedding_dimensions,
+                        }
+                        for text in batch
+                    ]
+                },
+            )
+            got = [item["values"] for item in data.get("embeddings", [])]
+            if len(got) != len(batch) or any(len(v) != settings.embedding_dimensions for v in got):
+                raise LLMUnavailableError("The embedding service returned an unexpected result.")
+            vectors.extend(got)
+        return vectors
 
 
-embedding_service = EmbeddingService(settings.embedding_model)
+embedding_service = EmbeddingService()

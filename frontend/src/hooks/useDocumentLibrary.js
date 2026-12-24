@@ -50,10 +50,13 @@ export function useDocumentLibrary() {
     []
   );
 
-  useEffect(() => {
+  const reload = useCallback(() => {
     loadIds().forEach((id) => refresh(id));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [refresh]);
+
+  useEffect(() => {
+    reload();
+  }, [reload]);
 
   // Poll any document still pending/processing until it settles.
   useEffect(() => {
@@ -71,5 +74,5 @@ export function useDocumentLibrary() {
     .filter(Boolean)
     .sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
 
-  return { documents: list, addDocument, refresh };
+  return { documents: list, addDocument, refresh, reload };
 }

@@ -5,9 +5,9 @@ from fastapi.testclient import TestClient
 
 from app.models.retrieval import RetrievedChunk
 from app.services import answer_service
-from app.services.ollama_client import OllamaUnavailableError
+from app.services.llm_client import LLMUnavailableError
 from main import app
-from tests.fakes import FakeOllamaClient
+from tests.fakes import FakeLLMClient
 
 client = TestClient(app)
 
@@ -26,8 +26,8 @@ def _chunk(**overrides) -> RetrievedChunk:
 
 
 def test_ask_returns_grounded_answer(monkeypatch):
-    fake_ollama = FakeOllamaClient(reply="Here is the grounded answer.")
-    monkeypatch.setattr(answer_service, "ollama_client", fake_ollama)
+    fake_llm = FakeLLMClient(reply="Here is the grounded answer.")
+    monkeypatch.setattr(answer_service, "llm_client", fake_llm)
     monkeypatch.setattr(
         answer_service, "retrieve_relevant_chunks", lambda **kwargs: [_chunk()]
     )
@@ -42,9 +42,9 @@ def test_ask_returns_grounded_answer(monkeypatch):
     assert body["sources"][0]["page_number"] == 1
 
 
-def test_ask_returns_insufficient_context_without_calling_ollama(monkeypatch):
-    fake_ollama = FakeOllamaClient()
-    monkeypatch.setattr(answer_service, "ollama_client", fake_ollama)
+def test_ask_returns_insufficient_context_without_calling_llm(monkeypatch):
+    fake_llm = FakeLLMClient()
+    monkeypatch.setattr(answer_service, "llm_client", fake_llm)
     monkeypatch.setattr(answer_service, "retrieve_relevant_chunks", lambda **kwargs: [])
 
     response = client.post("/answer/ask", json={"query": "Something not covered"})
@@ -53,13 +53,13 @@ def test_ask_returns_insufficient_context_without_calling_ollama(monkeypatch):
     body = response.json()
     assert body["insufficient_context"] is True
     assert body["sources"] == []
-    assert fake_ollama.last_call is None
+    assert fake_llm.last_call is None
 
 
-def test_ask_returns_503_when_ollama_unavailable(monkeypatch):
-    fake_ollama = FakeOllamaClient()
-    fake_ollama.raise_on_chat = OllamaUnavailableError("Ollama is not running.")
-    monkeypatch.setattr(answer_service, "ollama_client", fake_ollama)
+def test_ask_returns_503_when_llm_unavailable(monkeypatch):
+    fake_llm = FakeLLMClient()
+    fake_llm.raise_on_chat = LLMUnavailableError("Gemini is not running.")
+    monkeypatch.setattr(answer_service, "llm_client", fake_llm)
     monkeypatch.setattr(
         answer_service, "retrieve_relevant_chunks", lambda **kwargs: [_chunk()]
     )
@@ -67,7 +67,7 @@ def test_ask_returns_503_when_ollama_unavailable(monkeypatch):
     response = client.post("/answer/ask", json={"query": "What is a data structure?"})
 
     assert response.status_code == 503
-    assert "Ollama" in response.json()["detail"]
+    assert "Gemini" in response.json()["detail"]
 
 
 def test_ask_rejects_top_k_out_of_range():

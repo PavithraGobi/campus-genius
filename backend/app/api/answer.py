@@ -1,4 +1,4 @@
-"""Answer generation endpoint — retrieval + Ollama, grounded answers."""
+"""Answer generation endpoint — retrieval + Gemini, grounded answers."""
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
@@ -6,7 +6,7 @@ from pydantic import BaseModel, Field
 from app.core.config import settings
 from app.models.answer import AnswerResponse
 from app.services.answer_service import generate_answer
-from app.services.ollama_client import OllamaUnavailableError
+from app.services.llm_client import LLMUnavailableError
 
 router = APIRouter(prefix="/answer", tags=["answer"])
 
@@ -27,5 +27,5 @@ def ask(request: AskRequest) -> AnswerResponse:
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-    except OllamaUnavailableError as exc:
+    except LLMUnavailableError as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc

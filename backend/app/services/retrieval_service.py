@@ -1,8 +1,8 @@
 """Query retrieval.
 
 Embeds a user's question with the same model used at ingestion time
-(BAAI/bge-m3, via embedding_service) and searches for similar chunks in
-Supabase. Deliberately has no knowledge of Ollama or answer generation —
+(Gemini, via embedding_service) and searches for similar chunks in
+Supabase. Deliberately has no knowledge of the LLM or answer generation —
 that's Phase 6, built on top of this.
 """
 
@@ -27,5 +27,5 @@ def retrieve_relevant_chunks(
     if top_k < 1:
         raise ValueError("top_k must be at least 1.")
 
-    query_embedding = embedding_service.embed_texts([query])[0]
+    query_embedding = embedding_service.embed_query(query)
     return chunk_store.search_similar(query_embedding, top_k, document_id)

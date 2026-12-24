@@ -8,14 +8,14 @@ import { ApiError } from "../api/client.js";
 function hintFor(err) {
   if (err instanceof ApiError) {
     if (err.status === 503) {
-      return "The answer model may not be reachable. Confirm Ollama is running and the model is pulled, then try again.";
+      return "The AI service is temporarily unavailable. Wait a minute, then try again.";
     }
     if (err.status === 400) {
       return "The request was rejected - check the question and document selection, then try again.";
     }
-    return "The backend returned an error. Try again, or check the backend terminal for details.";
+    return "The backend returned an error. Try again, or wait a moment and try again.";
   }
-  return "Couldn't reach the backend API. Confirm it's running and the address in .env is correct.";
+  return "Couldn't reach the server. It may still be waking up, so try again in a minute.";
 }
 
 export default function ErrorState({ error, onRetry }) {

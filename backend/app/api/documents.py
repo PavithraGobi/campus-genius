@@ -11,8 +11,9 @@ router = APIRouter(prefix="/documents", tags=["documents"])
 
 
 @router.post("/upload", response_model=DocumentResponse, status_code=201)
-async def upload_document(file: UploadFile) -> DocumentResponse:
-    contents = await file.read()
+def upload_document(file: UploadFile) -> DocumentResponse:
+    # Read at most one byte past the limit so huge files are not loaded.
+    contents = file.file.read(settings.max_upload_size_mb * 1024 * 1024 + 1)
 
     try:
         validate_pdf_upload(file, contents, settings.max_upload_size_mb)

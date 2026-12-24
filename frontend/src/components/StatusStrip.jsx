@@ -20,7 +20,7 @@ export default function StatusStrip({ health, documents, lastUpload }) {
     <div className="status-strip">
       <div className={`status-strip-item status-strip-api status-${health}`}>
         <span className="status-dot" aria-hidden="true" />
-        <span>{health === "ok" ? "API connected" : health === "error" ? "API unreachable" : "Checking API…"}</span>
+        <span>{health === "ok" ? "API connected" : health === "error" ? "API unreachable" : health === "waking" ? "Waking up server…" : "Checking API…"}</span>
       </div>
 
       <div className="status-strip-divider" aria-hidden="true" />

@@ -31,7 +31,6 @@ def fakes(monkeypatch, tmp_path):
     monkeypatch.setattr(document_service, "document_store", FakeDocumentStore())
     monkeypatch.setattr(document_service, "chunk_store", FakeChunkStore())
     monkeypatch.setattr(document_service, "embedding_service", FakeEmbeddingService(dim=8))
-    monkeypatch.setattr(document_service.settings, "upload_dir", str(tmp_path))
 
 
 def test_upload_valid_pdf_extracts_text_and_becomes_ready():

@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from app.core.config import settings
 from app.models.retrieval import RetrievedChunk
+from app.services.llm_client import LLMUnavailableError
 from app.services.retrieval_service import retrieve_relevant_chunks
 
 router = APIRouter(prefix="/retrieval", tags=["retrieval"])
@@ -30,3 +31,5 @@ def search(request: SearchRequest) -> list[RetrievedChunk]:
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except LLMUnavailableError as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc

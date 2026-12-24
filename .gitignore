@@ -19,3 +19,9 @@ backend/test3_clean.txt
 backend/ollama_*_test.json
 .pytest_cache/
 coverage/
+
+# Secrets
+.env
+.env.*
+*.env.save
+!.env.example

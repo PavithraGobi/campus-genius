@@ -1,6 +1,6 @@
 """Answer generation.
 
-Wires Phase 5 retrieval to Ollama: retrieve relevant chunks, and if they're
+Wires Phase 5 retrieval to Gemini: retrieve relevant chunks, and if they're
 actually relevant enough, ask the LLM to answer using only that context.
 
 Groundedness is enforced two ways:
@@ -23,7 +23,7 @@ just asking the model to "try to cover everything" in one pass.
 from app.core.config import settings
 from app.models.answer import AnswerResponse
 from app.models.retrieval import RetrievedChunk
-from app.services.ollama_client import ollama_client
+from app.services.llm_client import llm_client
 from app.services.query_decomposition import decompose_query
 from app.services.retrieval_service import retrieve_relevant_chunks
 
@@ -125,7 +125,13 @@ def generate_answer(
         )
 
     user_prompt = _build_user_prompt(sub_questions, chunks)
-    answer_text = ollama_client.chat(SYSTEM_PROMPT, user_prompt)
+    answer_text = llm_client.chat(SYSTEM_PROMPT, user_prompt)
+
+    # The model's own refusal is treated the same as the threshold guard.
+    if answer_text.strip().strip(".").lower() == "insufficient context":
+        return AnswerResponse(
+            answer=INSUFFICIENT_CONTEXT_MESSAGE, sources=[], insufficient_context=True
+        )
 
     return AnswerResponse(
         answer=answer_text,

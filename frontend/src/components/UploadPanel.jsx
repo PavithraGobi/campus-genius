@@ -38,6 +38,10 @@ export default function UploadPanel({ documents, onUploaded, onAsk, onOpenLibrar
       setError(`"${file.name}" isn't a PDF - only PDF files can be uploaded.`);
       return;
     }
+    if (file.size > 10 * 1024 * 1024) {
+      setError(`"${file.name}" is larger than 10 MB. Upload a smaller PDF or one chapter.`);
+      return;
+    }
     setError(null);
     setUploading(true);
     try {
@@ -46,7 +50,7 @@ export default function UploadPanel({ documents, onUploaded, onAsk, onOpenLibrar
       setLastDocId(doc.id);
     } catch (err) {
       const message =
-        err instanceof ApiError ? err.message : "Upload failed - is the backend running?";
+        err instanceof ApiError ? err.message : "Upload failed. The server may be waking up, so try again in a minute.";
       setError(message);
     } finally {
       setUploading(false);
@@ -85,7 +89,10 @@ export default function UploadPanel({ documents, onUploaded, onAsk, onOpenLibrar
           type="file"
           accept="application/pdf"
           hidden
-          onChange={(e) => handleFile(e.target.files?.[0])}
+          onChange={(e) => {
+            handleFile(e.target.files?.[0]);
+            e.target.value = "";
+          }}
         />
         <div className="dropzone-mark dropzone-mark-lg" aria-hidden="true">
           {dragState === "invalid" ? <AlertTriangle size={22} /> : <UploadIcon size={22} />}
@@ -103,10 +110,10 @@ export default function UploadPanel({ documents, onUploaded, onAsk, onOpenLibrar
           disabled={uploading}
         >
           <UploadIcon size={14} style={{ marginRight: "0.4rem", verticalAlign: "-2px" }} />
-          {uploading ? "Uploading…" : "Choose file"}
+          {uploading ? "Reading your PDF…" : "Choose file"}
         </button>
         <div className="dropzone-hint dropzone-hint-row">
-          <span>PDF only</span>
+          <span>PDF only, up to 10 MB</span>
         </div>
       </div>
 
