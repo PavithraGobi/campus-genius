@@ -2147,3 +2147,12 @@ textarea:focus-visible,
   max-width: 32rem;
   margin: 4rem auto;
 }
+
+/* Native dropdown lists and number inputs follow the app theme. */
+:root { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }
+
+select option {
+  background-color: var(--popover);
+  color: var(--popover-foreground);
+}

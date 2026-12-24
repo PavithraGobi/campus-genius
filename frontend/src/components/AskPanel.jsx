@@ -299,17 +299,13 @@ function ChatTurn({
             <Sparkles size={11} />
           </span>
           Campus Genius
-          {result.insufficient_context && <span className="pill pill-warn">Low confidence</span>}
+          {result.insufficient_context && <span className="pill pill-warn">Not in your documents</span>}
         </div>
         <div className="chat-msg-bubble" aria-busy={regenerating}>
-          {result.insufficient_context && (
-            <div className="insufficient-banner">
-              The retrieved passages didn't clear the confidence threshold - treat this answer as
-              unverified.
-            </div>
-          )}
-          <p style={{ margin: 0, opacity: regenerating ? 0.45 : 1 }}>
-            {result.answer.split(/(\[\d+\])/g).map((part, i) => {
+          <p style={{ margin: 0, opacity: regenerating ? 0.45 : 1, whiteSpace: "pre-wrap" }}>
+            {/* Line breaks are kept; "* " bullets and **bold** are rendered. */}
+            {result.answer.replace(/^(\s*)\* /gm, "$1• ").split(/(\*\*[^*\n]+\*\*|\[\d+\])/g).map((part, i) => {
+              if (/^\*\*[^*\n]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
               const match = /^\[(\d+)\]$/.exec(part);
               if (!match) return <span key={i}>{part}</span>;
               const n = Number(match[1]);

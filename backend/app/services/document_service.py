@@ -8,6 +8,7 @@ or raising an unhandled error.
 
 import logging
 import tempfile
+from pathlib import Path
 
 from app.core.config import settings
 from app.models.chunk import ChunkRecord
@@ -40,10 +41,11 @@ def ingest_document(filename: str, contents: bytes) -> tuple[DocumentRecord, lis
     document_store.update_status(record.id, DocumentStatus.PROCESSING)
 
     try:
-        with tempfile.NamedTemporaryFile(suffix=".pdf") as tmp:
-            tmp.write(contents)
-            tmp.flush()
-            pages = extract_text_by_page(tmp.name)
+        # A temp directory, not NamedTemporaryFile: Windows cannot reopen an open temp file.
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            pdf_path = Path(tmp_dir) / "upload.pdf"
+            pdf_path.write_bytes(contents)
+            pages = extract_text_by_page(str(pdf_path))
     except PDFExtractionError as exc:
         updated = document_store.update_status(
             record.id, DocumentStatus.FAILED, error_message=str(exc)
