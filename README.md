@@ -2,6 +2,24 @@
 
 Campus Genius is a Tamil-English multilingual RAG assistant for college students. It lets users upload academic PDFs, ask questions in Tamil, English, or mixed language, and get grounded answers with citations. It can also generate viva questions from the uploaded content.
 
+**Live demo:** https://campus-genius-ten.vercel.app/
+
+> The free backend may take about a minute to wake up on the first request.
+
+## Screenshots
+
+### Upload a document
+![Upload a document](docs/screenshots/upload.jpg)
+
+### Ask AI with citations
+![Ask AI with citations](docs/screenshots/ask-ai-citations.jpg)
+
+### Viva questions
+![Viva questions](docs/screenshots/viva-questions.jpg)
+
+### Document library
+![Document library](docs/screenshots/library.jpg)
+
 ## Features
 - Upload PDF documents.
 - Extract and chunk text from PDFs.
@@ -27,8 +45,8 @@ See [EVALUATION.md](EVALUATION.md) for the full test methodology and known limit
 - Backend: FastAPI
 - Database: Supabase Postgres
 - Vector search: pgvector
-- Local LLM: Ollama
-- Embeddings: multilingual model with Tamil support
+- LLM: Gemini API
+- Embeddings: Gemini embeddings
 
 ## Project Structure
 ```txt
@@ -50,7 +68,7 @@ See [EVALUATION.md](EVALUATION.md) for the full test methodology and known limit
 3. Chunks are embedded and stored in Supabase.
 4. When the user asks a question, the query is embedded.
 5. Relevant chunks are retrieved from the vector database.
-6. Ollama generates a grounded answer using the retrieved context.
+6. Gemini generates a grounded answer using the retrieved context.
 7. The app returns the answer with citations.
 8. The app can also generate viva questions from the same context.
 
@@ -60,7 +78,7 @@ See [EVALUATION.md](EVALUATION.md) for the full test methodology and known limit
 - Python 3.11+
 - Node.js 18+
 - Supabase project with pgvector enabled
-- Ollama running locally with the configured LLM and embedding models available
+- Gemini API key
 
 ### Backend
 ```bash
