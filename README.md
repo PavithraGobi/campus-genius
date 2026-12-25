@@ -103,11 +103,13 @@ Configure the required environment variables before starting either service. Nev
 ## Environment Variables
 Create a `.env` file with values such as:
 - `SUPABASE_URL`
-- `SUPABASE_ANON_KEY`
 - `SUPABASE_SERVICE_ROLE_KEY`
-- `OLLAMA_BASE_URL`
-- `EMBEDDING_MODEL`
-- `LLM_MODEL`
+- `GEMINI_API_KEY`
+- `GEMINI_MODEL`
+- `CORS_ORIGINS`
+- `APP_ENV`
+
+Frontend (Vercel): `VITE_API_BASE_URL`
 
 ## Development Notes
 - Keep answers grounded in retrieved context.
@@ -146,13 +148,9 @@ for the full methodology):
 
 - **Compound question handling**: questions that combine multiple
   sub-topics, where the source document names but does not define one of
-  them, can produce an incorrect or over-cautious answer from the local
-  LLM. See [`TEST3_LIMITATION.md`](./TEST3_LIMITATION.md) for full
+  them, can produce an incorrect or over-cautious answer from the model. See [`TEST3_LIMITATION.md`](./TEST3_LIMITATION.md) for full
   details, root cause analysis, and a recommended fix.
-- **Local model latency**: generation runs on a CPU-only local model
-  (~5-6 tokens/sec), so answers to longer or compound questions can take
-  20-40+ seconds. Mitigated with output-length capping and keeping the
-  model warm between requests, but not eliminated.
+- **Free-tier cold start**: the deployed backend runs on a free tier and may take about a minute to wake up on the first request after being idle.
 
 ## Future Work
 - Authentication.
